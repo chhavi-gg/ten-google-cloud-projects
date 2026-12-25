@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notice board</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 720px; padding: 48px 20px; background: #fff; color: #0d0d0d; font: 18px/1.5 Montserrat, system-ui, sans-serif; }
+  h1 { font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 400; margin: 0 0 28px; }
+  mark { background: #c8ff2e; padding: 0 .12em; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; }
+  input { flex: 1 1 260px; }
+  input, button { padding: 14px 16px; border: 2px solid #0d0d0d; border-radius: 10px; background: #fff; font: inherit; color: inherit; }
+  button { background: #0d0d0d; color: #fff; font-weight: 700; cursor: pointer; }
+  button:disabled { background: #777; }
+  ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+  li { border: 2px solid; border-radius: 10px; padding: 16px; overflow-wrap: anywhere; }
+</style>
+<h1>The <mark>notice board</mark></h1>
+<form><input aria-label="Your notice" minlength="5" maxlength="300" required placeholder="Found: a blue bottle in room 2"><button>Pin it</button></form>
+<p role="status"></p>
+<ul aria-label="Notices"></ul>
+<script>
+  const [form, input, button, status, list] = ['form', 'input', 'button', '[role=status]', 'ul'].map(s => document.querySelector(s));
+  // textContent, never innerHTML: a notice must not run as code on someone else's screen.
+  const load = async () => {
+    const { notices } = await (await fetch('notices')).json();
+    list.replaceChildren(...notices.map(n => Object.assign(document.createElement('li'), { textContent: n.text })));
+    if (!notices.length) status.textContent = 'Nothing here yet. Pin the first one.';
+  };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    button.disabled = true; status.textContent = 'Checking';
+    try {
+      const reply = await fetch('notices', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: input.value }) });
+      const data = await reply.json();
+      if (reply.ok) { form.reset(); await load(); }
+      status.textContent = data.message || data.error;
+    } catch { status.textContent = "It didn't send. Check your internet and try again."; }
+    button.disabled = false;
+  };
+  load().catch(() => status.textContent = "Can't reach the board.");
+</script>
+</html>

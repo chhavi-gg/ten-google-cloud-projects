@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live poll</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 720px; padding: 48px 20px; background: #fff; color: #0d0d0d; font: 18px/1.5 Montserrat, system-ui, sans-serif; }
+  h1 { font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 400; margin: 0 0 28px; }
+  mark { background: #c8ff2e; padding: 0 .12em; }
+  button { display: block; width: 100%; padding: 16px; margin-bottom: 12px; border: 2px solid #0d0d0d; border-radius: 10px; background: linear-gradient(#e9e9e6, #e9e9e6) no-repeat 0 / var(--share, 0%) 100%, #fff; font: inherit; font-weight: 700; text-align: left; color: inherit; cursor: pointer; transition: background-size .4s; }
+  button span { float: right; }
+</style>
+<h1>What should we do <mark>next?</mark></h1>
+<div id="options"></div>
+<p role="status"></p>
+<script>
+  const box = document.getElementById('options'), status = document.querySelector('[role=status]');
+  const show = options => {
+    const all = options.reduce((sum, o) => sum + o.votes, 0);
+    options.forEach((o, i) => {
+      let button = box.children[i];
+      if (!button) { button = box.appendChild(document.createElement('button')); button.onclick = () => vote(i); }
+      button.textContent = o.name;
+      button.appendChild(document.createElement('span')).textContent = o.votes;
+      button.style.setProperty('--share', (all ? 100 * o.votes / all : 0) + '%');
+    });
+  };
+  const send = async (path, options) => { const reply = await fetch(path, options), data = await reply.json(); reply.ok ? show(data.options) : status.textContent = data.error; return reply.ok; };
+  const vote = async choice => { if (await send('vote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ choice }) })) status.textContent = 'Saved. You can still change it.'; };
+  const watch = async () => { if (!document.hidden) try { await send('results'); } catch { status.textContent = "Can't reach the poll."; } setTimeout(watch, 3000); };
+  watch();
+</script>
+</html>
