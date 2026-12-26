@@ -4,6 +4,14 @@
 
 Ten small projects, from keeping old versions of a file to a notice board with AI. **Try them all with no Google Cloud account and no cost**: they run on a pretend Google Cloud on your own computer. When you're ready, the same code runs on the real one.
 
+| Before you start | |
+| --- | --- |
+| **Who it's for** | Beginners who want to learn Google Cloud by building, without the fear of a bill |
+| **Know first** | Simple Python, such as steps 1 to 4 of [Python for AI](https://github.com/chhavi-gg/python-for-ai-step-by-step) |
+| **Why it matters** | Reading about Google Cloud services is confusing. Building one small thing with each makes it clear what they are for |
+| **At the end** | Ten working projects, and a clear idea of what each service does |
+| **Time and cost** | 30 to 90 minutes each. Free on your computer. The real cloud may cost money |
+
 ## Start
 
 You need [Python](https://www.python.org/downloads/) 3.10 or newer.
@@ -188,6 +196,20 @@ gcloud projects delete YOUR-PROJECT
 - Nothing has been deployed to a live account yet. If a step fails for you, please open an issue.
 - In projects 5 and 7 to 10 the results are written examples until you use the real Google Cloud.
 - In project 4, someone who clears their browser can vote again. It's for fun, not for elections.
+
+## Three ideas to try
+
+- **Easy:** Change project 2 to track a habit you want to keep.
+- **Medium:** Use project 4 to run a real poll with friends.
+- **Harder:** Take one public dataset, ask it three questions with project 7, and keep the cost of each under a limit you choose.
+
+## Where this is used at work
+
+Live data, reliable sign-ups and safe questions to very large tables are everyday parts of a cloud or data engineer's work.
+
+## Next step
+
+Put one of them online with [the cloud path](https://github.com/chhavi-gg/cloud-learning-path). Working with another cloud later? Look up the names in the [Cloud Service Finder](https://chhavi-gg.github.io/cloud-service-finder/). For an exam, see [Cloud AI Certifications](https://github.com/chhavi-gg/cloud-ai-certifications).
 
 ## Check your changes
 
